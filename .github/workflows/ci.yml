@@ -1,0 +1,29 @@
+name: CI — Build & Testes
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    name: Maven Build & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Garantir permissão de execução no Maven Wrapper
+        run: chmod +x mvnw
+
+      - name: Compilar e executar testes unitários
+        run: ./mvnw -B clean test
