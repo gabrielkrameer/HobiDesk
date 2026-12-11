@@ -9,10 +9,10 @@
         <relativePath/>
     </parent>
     <groupId>com.br</groupId>
-    <artifactId>HobiPortal</artifactId>
+    <artifactId>HobiDesk</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name/>
-    <description/>
+    <name>HobiDesk</name>
+    <description>API REST do Sistema de Chamados de TI (HobiDesk)</description>
     <url/>
     <licenses>
         <license/>

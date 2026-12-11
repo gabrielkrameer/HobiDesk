@@ -1,4 +1,4 @@
-# HobiPortal — API Sistema de Chamados de TI
+# HobiDesk — API Sistema de Chamados de TI
 
 API REST em **Kotlin + Spring Boot** para o Sistema de Chamados de TI, com autenticação stateless JWT, controle de perfis (`SOLICITANTE`, `TECNICO`, `ADMIN`), ciclo de vida de chamados, cálculo e pausa de SLA, upload de anexos em pasta local, fechamento automático após 7 dias, painel de indicadores e documentação OpenAPI/Swagger.
 
@@ -59,9 +59,9 @@ A API sobe em `http://localhost:8080`.
 
 | Perfil | E-mail | Senha |
 | :--- | :--- | :--- |
-| `ADMIN` | `admin@hobiportal.com` | `123456` |
-| `TECNICO` | `tecnico@hobiportal.com` | `123456` |
-| `SOLICITANTE` | `solicitante@hobiportal.com` | `123456` |
+| `ADMIN` | `admin@hobidesk.com` | `123456` |
+| `TECNICO` | `tecnico@hobidesk.com` | `123456` |
+| `SOLICITANTE` | `solicitante@hobidesk.com` | `123456` |
 
 > Faça `POST /api/auth/login` e use o token retornado no botão **Authorize** do Swagger (`Bearer <token>`).
 

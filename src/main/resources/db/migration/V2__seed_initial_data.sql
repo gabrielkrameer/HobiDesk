@@ -23,7 +23,7 @@ INSERT INTO categoria (nome, prioridade_padrao_id, ativo) VALUES
 INSERT INTO usuario (nome, email, senha_hash, perfil, setor_id, ativo) VALUES
     (
         'Administrador TI',
-        'admin@hobiportal.com',
+        'admin@hobidesk.com',
         '$2a$10$0LvjIGIBxLKYLrUQ90saD.Efxvhn7wI2fEfUf6C8LwGKpbdJuDyC.',
         'ADMIN',
         (SELECT id FROM setor WHERE nome = 'TI'),
@@ -31,7 +31,7 @@ INSERT INTO usuario (nome, email, senha_hash, perfil, setor_id, ativo) VALUES
     ),
     (
         'Técnico Suporte',
-        'tecnico@hobiportal.com',
+        'tecnico@hobidesk.com',
         '$2a$10$0LvjIGIBxLKYLrUQ90saD.Efxvhn7wI2fEfUf6C8LwGKpbdJuDyC.',
         'TECNICO',
         (SELECT id FROM setor WHERE nome = 'TI'),
@@ -39,7 +39,7 @@ INSERT INTO usuario (nome, email, senha_hash, perfil, setor_id, ativo) VALUES
     ),
     (
         'Colaborador Solicitante',
-        'solicitante@hobiportal.com',
+        'solicitante@hobidesk.com',
         '$2a$10$0LvjIGIBxLKYLrUQ90saD.Efxvhn7wI2fEfUf6C8LwGKpbdJuDyC.',
         'SOLICITANTE',
         (SELECT id FROM setor WHERE nome = 'Administrativo'),

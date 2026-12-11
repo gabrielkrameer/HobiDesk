@@ -1,4 +1,4 @@
-# Catálogo de Regras de Negócio — Sistema de Chamados de TI (`HobiPortal`)
+# Catálogo de Regras de Negócio — Sistema de Chamados de TI (`HobiDesk`)
 
 Toda regra violada devolve **HTTP 422** com o ID da regra no campo `codigo` do corpo de erro (`ApiErrorResponse`), exceto quando especificado outro código HTTP (como `404` em `RN-017`).
 

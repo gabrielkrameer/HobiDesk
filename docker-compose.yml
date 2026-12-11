@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: hobiportal-postgres
+    container_name: hobidesk-postgres
     environment:
       POSTGRES_DB: chamados_ti
       POSTGRES_USER: chamados_user
