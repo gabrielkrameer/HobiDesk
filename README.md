@@ -1,6 +1,9 @@
-# HobiDesk — API Sistema de Chamados de TI
+# HobiDesk — Sistema de Chamados de TI
 
-API REST em **Kotlin + Spring Boot** para o Sistema de Chamados de TI, com autenticação stateless JWT, controle de perfis (`SOLICITANTE`, `TECNICO`, `ADMIN`), ciclo de vida de chamados, cálculo e pausa de SLA, upload de anexos em pasta local, fechamento automático após 7 dias, painel de indicadores e documentação OpenAPI/Swagger.
+Monorepo do **Sistema de Chamados de TI**, organizado em três módulos:
+- `api/` — API REST em **Kotlin + Spring Boot**, autenticação stateless JWT, controle de perfis (`SOLICITANTE`, `TECNICO`, `ADMIN`), ciclo de vida de chamados, cálculo e pausa de SLA, upload de anexos em pasta local, fechamento automático após 7 dias, painel de indicadores e documentação OpenAPI/Swagger.
+- `web/` — Aplicação web em **Angular** para técnicos e gestor de TI *(em desenvolvimento)*.
+- `app/` — Aplicativo Android em **Kotlin + Jetpack Compose** para solicitantes *(em desenvolvimento)*.
 
 ---
 
@@ -21,12 +24,12 @@ docker compose up -d
 Ou configure as variáveis de ambiente apontando para um PostgreSQL local:
 
 ```bash
-DB_URL=jdbc:postgresql://localhost:5432/chamados_ti
+DB_URL=jdbc:postgresql://localhost:5433/chamados_ti
 DB_USER=chamados_user
 DB_PASSWORD=chamados_password
 ```
 
-As migrações **Flyway** (`src/main/resources/db/migration`) executam automaticamente ao iniciar a API:
+As migrações **Flyway** (`api/src/main/resources/db/migration`) executam automaticamente ao iniciar a API:
 - `V1__create_schema.sql` — 10 tabelas do escopo base
 - `V2__seed_initial_data.sql` — usuários, setores, prioridades e categorias iniciais
 - `V3__create_aviso.sql` — tabela `aviso` (desafio extra: painel de avisos e manutenções)
@@ -37,13 +40,15 @@ As migrações **Flyway** (`src/main/resources/db/migration`) executam automatic
 ## Como rodar a API
 
 ```bash
+cd api
 ./mvnw spring-boot:run
 ```
 
 No Windows PowerShell (caso o `JAVA_HOME` global seja Java 8, aponte para JDK 17+):
 
 ```powershell
-$env:JAVA_HOME="C:\caminho\para\jdk-21"
+cd api
+$env:JAVA_HOME="C:\Program Files\Java\jdk-20"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -98,7 +103,8 @@ Além de atender 100% dos requisitos da especificação base, foram propostos e 
 Executar todos os testes unitários (JUnit 5 + MockK):
 
 ```bash
+cd api
 ./mvnw test
 ```
 
-Consulte o catálogo completo de regras do escopo base (`RN-001` a `RN-023`) e dos desafios extras de iniciativa própria (`RN-024`, `RN-025` e demais recursos) vinculado aos respectivos testes em [`docs/regras-negocio.md`](docs/regras-negocio.md).
+Consulte o catálogo completo de regras do escopo base (`RN-001` a `RN-023`) e dos desafios extras de iniciativa própria (`RN-024`, `RN-025` e demais recursos) vinculado aos respectivos testes em [`api/docs/regras-negocio.md`](api/docs/regras-negocio.md).

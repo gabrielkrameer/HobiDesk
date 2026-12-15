@@ -21,9 +21,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          cache-dependency-path: api/pom.xml
 
       - name: Garantir permissão de execução no Maven Wrapper
+        working-directory: api
         run: chmod +x mvnw
 
       - name: Compilar e executar testes unitários
+        working-directory: api
         run: ./mvnw -B clean test
